@@ -4,6 +4,25 @@ All notable changes to this crate are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.5.2 — 2026-12-25
+
+A patch: optional `mediaframe` dependency bump for graph coherence and
+an MSRV update. No public API or source code changes.
+
+### Changed
+
+- **`mediaframe` requirement `0.12` → `0.14`** (the optional `mediaframe`
+  feature). As in prior releases, no public item reaches a `mediaframe`
+  type — the adapter module behind that feature is still not compiled —
+  and this crate's feature stays at `mediaframe`'s no-alloc tier (`rgb`,
+  `rgb-float`, `rgb-legacy`), so the bump changes no signature a consumer
+  builds against; it lets a shared graph resolve a single `mediaframe`
+  `0.14` (carrying `packvec` `0.2` at its `alloc` tier) beside the crates
+  that already moved.
+- **MSRV `1.95.0` → `1.100.0`**, matching `mediaframe` `0.14` (which
+  requires Rust `1.100.0` for `core::alloc::Allocator` via `packvec`
+  `0.2`).
+
 ## 0.5.1
 
 Additive: a caller that knows where its stream truly ends can close the
